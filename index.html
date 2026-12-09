@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Internship Finder — Beginner & 1st-Year Friendly Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Honest Core Disclaimer Banner -->
+    <div class="disclaimer-banner" role="note" aria-label="Selection disclaimer">
+      <div class="container disclaimer-inner">
+        <span class="disclaimer-icon" aria-hidden="true">ℹ️</span>
+        <p class="disclaimer-text">
+          <strong>Important Notice:</strong> Curated by campus placement volunteers for learning &amp; exploration.
+          <strong>Applying or matching skills does not guarantee selection or an interview</strong>—final hiring decisions rest solely with the host organization.
+        </p>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Go to Find Internships">
+          <span class="brand-logo" aria-hidden="true">🎓</span>
+          <span class="brand-text">
+            <span class="brand-title">Student Internship Finder</span>
+            <span class="brand-subtitle">1st-Year &amp; Volunteer Curated Hub</span>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link active" data-view="find" id="nav-find">
+            <span class="nav-icon" aria-hidden="true">🔍</span>
+            <span>Find Internships</span>
+          </button>
+          <button type="button" class="nav-link" data-view="details" id="nav-details">
+            <span class="nav-icon" aria-hidden="true">📄</span>
+            <span>Internship Details</span>
+          </button>
+          <button type="button" class="nav-link" data-view="saved" id="nav-saved">
+            <span class="nav-icon" aria-hidden="true">🔖</span>
+            <span>Saved Roles</span>
+            <span class="nav-badge" id="savedCountBadge">0</span>
+          </button>
+          <button type="button" class="nav-link" data-view="tracker" id="nav-tracker">
+            <span class="nav-icon" aria-hidden="true">📋</span>
+            <span>Application Tracker</span>
+            <span class="nav-badge" id="trackerCountBadge">0</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="profile-pill-btn" id="openProfileBtn" aria-haspopup="dialog">
+            <span class="profile-avatar" aria-hidden="true">👤</span>
+            <span class="profile-pill-info">
+              <span class="profile-pill-name" id="headerProfileName">1st Year Student</span>
+              <span class="profile-pill-meta" id="headerProfileMeta">3 skills set</span>
+            </span>
+            <span class="profile-edit-tag">Edit</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Root -->
+    <main class="main-content">
+      <div class="container" id="appRoot">
+        <!-- Views are rendered dynamically by js/app.js -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          <strong>Student Internship Finder</strong> · Prototype UI with sample mock data stored locally in your browser.
+          No guaranteed selection — always verify deadlines on the official source link.
+        </p>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetDemoBtn">
+            Reset Demo Data
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Student Profile Modal -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="profileModalTitle">Student Profile</h2>
+          <p class="modal-subtitle">Set your current year and starter skills to highlight fitting beginner roles.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeProfileBtn" aria-label="Close Student Profile modal">✕</button>
+      </div>
+
+      <form id="profileForm" class="modal-body" novalidate>
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="profileNameInput">Display Name <span class="optional-label">(optional)</span></label>
+            <input
+              type="text"
+              id="profileNameInput"
+              class="form-control"
+              placeholder="e.g., Aarav Sharma"
+              maxlength="50"
+            />
+          </div>
+          <div class="form-group">
+            <label for="profileYearSelect">Current Year of Study <span class="required-star">*</span></label>
+            <select id="profileYearSelect" class="form-control" required>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="Final Year">Final Year</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profileRoleMode">Viewing As</label>
+          <select id="profileRoleMode" class="form-control">
+            <option value="Student">First-Year / Beginner Student</option>
+            <option value="Volunteer">Campus Placement Volunteer</option>
+          </select>
+          <p class="field-hint">Switch modes to preview helpful volunteer verification cues alongside student filters.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Your Skills <span class="field-hint-inline">(click to toggle)</span></label>
+          <div class="skill-picker-grid" id="profileSkillPicker">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customSkillInput">Add another skill</label>
+          <div class="inline-input-group">
+            <input
+              type="text"
+              id="customSkillInput"
+              class="form-control"
+              placeholder="e.g., Figma, Public Speaking, C++"
+              maxlength="32"
+            />
+            <button type="button" class="btn btn-secondary" id="addCustomSkillBtn">Add Skill</button>
+          </div>
+          <p class="form-error hidden" id="customSkillError"></p>
+        </div>
+
+        <div class="profile-preview-box">
+          <span class="preview-dot" aria-hidden="true">✨</span>
+          <span>
+            Saving your profile highlights matching skills on every internship card and lets you filter by your eligibility with one click.
+          </span>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelProfileBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Scripts -->
+  <script defer src="js/mockData.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

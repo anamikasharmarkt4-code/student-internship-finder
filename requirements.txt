@@ -1,0 +1,2 @@
+# Student Internship Finder uses Python's built-in standard library only
+# (sqlite3, http.server, json, urllib, unittest). No third-party packages required.
